@@ -114,6 +114,8 @@
 
 #include <kunit/test.h>
 
+#include "internal.h"
+
 static int kernel_init(void *);
 
 /*
@@ -1490,6 +1492,17 @@ static int __ref kernel_init(void *unused)
 	rcu_end_inkernel_boot();
 
 	do_sysctl_args();
+
+    /*
+     * Note: add menuconfig to enable/disable unikernel mode
+     * and followed endpoint.
+     */
+    do_unikernel();
+
+    /*
+     * Endpoint for unikernel mode
+     */
+    panic("Unikernel Linux exit. Never reach here!");
 
 	if (ramdisk_execute_command) {
 		ret = run_init_process(ramdisk_execute_command);
